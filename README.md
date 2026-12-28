@@ -1,11 +1,11 @@
-# Plinth
+# plinth
 
 [![Release](https://img.shields.io/github/v/release/woodleighschool/plinth?display_name=tag&sort=semver)](https://github.com/woodleighschool/plinth/releases/latest)
 [![CI](https://github.com/woodleighschool/plinth/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/woodleighschool/plinth/actions/workflows/ci.yaml)
 ![macOS 27+](https://img.shields.io/badge/macOS-27%2B-000000?logo=apple&logoColor=white)
 [![License](https://img.shields.io/github/license/woodleighschool/plinth)](https://github.com/woodleighschool/plinth/blob/main/LICENSE)
 
-Plinth is a browser for Apple silicon Macs running macOS 27 or later, inside Automatic Assessment Configuration. Managed configuration chooses the site, browser limits, background network access, display schedule, and whether the app is active.
+Plinth is a managed kiosk browser for Apple silicon Macs running macOS 27 or later. It uses Apple's Automatic Assessment Configuration (AAC) to control which other apps can run.
 
 ## 🚀 Usage
 
@@ -31,7 +31,7 @@ The `au.edu.vic.woodleigh.Plinth` defaults domain supports:
 
 Display intervals include the on time and exclude the off time. An overnight interval belongs to the day on which it starts. During scheduled hours, Plinth prevents idle system and display sleep. At the off time it releases both assertions and sleeps the display once; AAC and the browser remain active, and later display wakes follow normal macOS idle policy. Launching outside scheduled hours does not force the display to sleep.
 
-### Background networking
+### Background Networking
 
 AAC restricts background networking even while the display is asleep. `NetworkParticipants` grants network access to specific applications and executables; `AllowedHosts` only controls navigation in our browser. We do not add vendor or Apple service exceptions in code.
 
@@ -67,10 +67,4 @@ mise run test
 mise run build
 ```
 
-`mise run build` produces a local app build without installing it or loading the LaunchAgent.
-
-A DEBUG build can pass `--unlocked` to exercise WebKit without entering assessment mode. That bypass is not compiled into Release builds.
-
-## 📄 License
-
-Licensed under the [Apache License 2.0](LICENSE).
+Use `--unlocked` in a Debug build to test WebKit without entering assessment mode. Release builds omit the flag.
